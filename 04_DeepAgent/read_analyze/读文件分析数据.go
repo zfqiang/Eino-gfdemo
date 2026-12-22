@@ -10,7 +10,6 @@ import (
 
 	"github.com/cloudwego/eino-ext/adk/backend/local"
 	"github.com/cloudwego/eino/adk"
-	"github.com/cloudwego/eino/adk/filesystem"
 	"github.com/cloudwego/eino/adk/prebuilt/deep"
 )
 
@@ -26,17 +25,18 @@ func ReadAnalyze() {
 		log.Fatal("创建后端失败")
 	}
 
+	//
 	projectRoot := pkg.GetProjectRoot()
 	filePath := filepath.Join(projectRoot, "resources", "data", "sales.csv")
 	filePathForAgent := strings.ReplaceAll(filePath, "\\", "/")
 
 	// 可选：预先写入一个 CSV 文件，让 Agent 有东西可分析
-	if err := backend.Write(ctx, &filesystem.WriteRequest{
-		FilePath: filePath,
-		Content:  "product,revenue\nA,100\nB,200\nC,150\n",
-	}); err != nil {
-		log.Fatalf("写入 CSV 失败: %v", err)
-	}
+	// if err := backend.Write(ctx, &filesystem.WriteRequest{
+	// 	FilePath: filePath,
+	// 	Content:  "product,revenue\nA,100\nB,200\nC,150\n",
+	// }); err != nil {
+	// 	log.Fatalf("写入 CSV 失败: %v", err)
+	// }
 
 	// 3. 创建 DeepAgent
 	agent, err := deep.New(ctx, &deep.Config{
@@ -54,7 +54,7 @@ func ReadAnalyze() {
 
 	// 4. 使用 Runner 执行，而非直接调用 agent.Run
 	runner := adk.NewRunner(ctx, adk.RunnerConfig{Agent: agent})
-	iter := runner.Query(ctx, fmt.Sprintf("分析 %s 文件，生成一份摘要报告，指出营收最高的产品", filePathForAgent))
+	iter := runner.Query(ctx, fmt.Sprintf("分析 %s 文件，生成一份摘要报告，指出营收最高的产品,并列出每个类别产品统计数据和按月统计销量", filePathForAgent))
 
 	for {
 		event, ok := iter.Next()

@@ -1,5 +1,0 @@
-package tooldemo
-
-func main() {
-
-}

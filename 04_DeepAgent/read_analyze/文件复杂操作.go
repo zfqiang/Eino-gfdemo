@@ -30,6 +30,14 @@ func FileComplexOperation() {
 		log.Fatalf("create workspace: %v", err)
 	}
 
+	/*
+		read_file: 读取文件内容
+		write_file: 写入文件内容
+		edit_file: 编辑文件内容
+		glob: 根据 glob 模式查找文件
+		grep: 在文件中搜索内容
+		execute: 执行 shell 命令
+	*/
 	backend, err := local.NewBackend(ctx, &local.Config{
 		// 可选：限制允许执行的命令，生产环境建议配置
 		ValidateCommand: func(cmd string) error {

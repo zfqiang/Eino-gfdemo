@@ -19,6 +19,14 @@ func main() {
 			Name:   "文件复杂操作",
 			OpFunc: readanalyze.FileComplexOperation,
 		},
+		4: {
+			Name:   "最简 DeepAgent",
+			OpFunc: readanalyze.SimpleDeepAgent,
+		},
+		5: {
+			Name:   "多 Agent 协作",
+			OpFunc: readanalyze.MultiAgentCollaboration,
+		},
 	}
 	pkg.RunDemo(opearMap)
 }
